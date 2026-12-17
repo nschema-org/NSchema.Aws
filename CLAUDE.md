@@ -41,4 +41,4 @@ The three-overload chain (`bucket+key` â†’ `Action<S3SchemaStateStoreOptions>` â
 
 ## Integration tests
 
-Tests use [Testcontainers.Minio](https://www.nuget.org/packages/Testcontainers.Minio) to spin up a real S3-compatible endpoint. Docker must be running. The `MinioFixture` starts the container, creates a bucket, and exposes an `IAmazonS3` client; the tests construct `S3SchemaStateStore` directly against them.
+Tests use [Testcontainers](https://www.nuget.org/packages/Testcontainers) to spin up a real S3-compatible endpoint ([Versity Gateway](https://github.com/versity/versitygw)). Docker must be running. The `S3Fixture` starts the container, creates a bucket, and exposes an `IAmazonS3` client; the tests construct `S3SchemaStateStore` directly against them. The endpoint must honour `If-None-Match` on uploads, which the lock relies on.
