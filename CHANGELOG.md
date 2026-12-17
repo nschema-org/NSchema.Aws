@@ -10,7 +10,7 @@ This package uses **lockstep major versioning** with the core NSchema package: `
 
 As a consequence, breaking changes that are specific to this provider (rather than the core API) are signalled by a **minor version bump** rather than a major one, and called out explicitly in this changelog.
 
-## [Unreleased]
+## [5.1.0] - 2026-12-17
 
 ### Added
 
@@ -77,7 +77,7 @@ Initial version, tracking NSchema 2.0.0.
 
 - `UseStateStoreS3(...)` builder extensions for configuring an S3 state store with bucket and key.
 
-[Unreleased]: https://github.com/nschema-org/NSchema.Aws/compare/v5.0.0...HEAD
+[5.1.0]: https://github.com/nschema-org/NSchema.Aws/compare/v5.0.0...v5.1.0
 [5.0.0]: https://github.com/nschema-org/NSchema.Aws/compare/v4.0.0...v5.0.0
 [4.0.0]: https://github.com/nschema-org/NSchema.Aws/compare/v3.2.0...v4.0.0
 [3.2.0]: https://github.com/nschema-org/NSchema.Aws/compare/v3.1.0...v3.2.0
