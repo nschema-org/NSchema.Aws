@@ -6,8 +6,8 @@ using NSchema.State.Locks;
 
 namespace NSchema.Aws.Tests.State;
 
-[Collection("minio")]
-public sealed class S3SchemaStateStoreTests(MinioFixture fixture)
+[Collection("s3")]
+public sealed class S3SchemaStateStoreTests(S3Fixture fixture)
 {
     private S3SchemaStateStore CreateSut(string? key = null) => new(
         Options.Create(new S3SchemaStateStoreOptions

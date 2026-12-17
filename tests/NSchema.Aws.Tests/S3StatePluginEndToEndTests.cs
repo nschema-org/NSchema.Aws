@@ -10,17 +10,17 @@ namespace NSchema.Aws.Tests;
 
 /// <summary>
 /// End-to-end proof that the <see cref="S3StatePlugin"/> manifest wires a working state store: it builds a host
-/// THROUGH the plugin's <c>Configure</c> and round-trips a payload against a real MinIO (S3-compatible) container.
-/// The MinIO-pointed <see cref="IAmazonS3"/> is pre-registered so the plugin's <c>TryAdd</c> client factory defers to
+/// THROUGH the plugin's <c>Configure</c> and round-trips a payload against a real S3-compatible container.
+/// The container-pointed <see cref="IAmazonS3"/> is pre-registered so the plugin's <c>TryAdd</c> client factory defers to
 /// it (rather than building one from ambient AWS config). Requires Docker.
 /// </summary>
-[Collection("minio")]
-public sealed class S3StatePluginEndToEndTests(MinioFixture fixture)
+[Collection("s3")]
+public sealed class S3StatePluginEndToEndTests(S3Fixture fixture)
 {
     [Fact]
     public async Task Configure_ThroughThePlugin_RoundTripsStateAgainstS3()
     {
-        // Arrange — a host whose S3 client points at MinIO, configured ONLY through the plugin manifest.
+        // Arrange — a host whose S3 client points at the container, configured ONLY through the plugin manifest.
         var builder = NSchemaApplication.CreateBuilder();
         builder.Services.AddSingleton(fixture.S3);
 
